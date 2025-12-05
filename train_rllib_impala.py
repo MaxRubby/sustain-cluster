@@ -51,6 +51,7 @@ def main(args):
 
     if not ray.is_initialized():
         ray.init(
+            object_store_memory=4 * 1024**3,
             num_cpus=args.num_cpus,
             num_gpus=args.num_gpus,
             include_dashboard=True, # Dashboard can be helpful

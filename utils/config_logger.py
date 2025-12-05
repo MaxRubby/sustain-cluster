@@ -29,10 +29,17 @@ def setup_logger(log_dir: str, enable_logger: bool):
     ))
     logger.addHandler(file_handler)
 
-    # Console handler
+    # Optional console handler: set to CRITICAL to silence routine INFO logs and
+    # avoid UnicodeEncodeError on Windows terminal with GBK codepage. You can
+    # raise this to WARNING/INFO if the terminal supports UTF-8 (e.g. after
+    # running `chcp 65001`).
     console_handler = logging.StreamHandler()
-    console_handler.setLevel(logging.WARNING)
+    console_handler.setLevel(logging.CRITICAL)
     console_handler.setFormatter(logging.Formatter("[%(levelname)s] %(message)s"))
     logger.addHandler(console_handler)
+
+    # Prevent log records from propagating to the root logger which may have
+    # a StreamHandler using the default (GBK) encoding.
+    logger.propagate = False
 
     return logger

@@ -11,7 +11,7 @@ import pandas as pd
 
 import ray
 from ray import air, tune
-# from ray.rllib.algorithms.ppo import PPOConfig # Using the new PPOConfig class
+# from ray.rllib.agents.ppo import PPOConfig # Using the new PPOConfig class
 from ray.tune.registry import register_env
 from ray.tune import CLIReporter
 

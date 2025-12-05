@@ -1,0 +1,44 @@
+# configs/rllib/maddpg_config.yaml
+
+algorithm:
+  _enable_rl_module_api: false
+  _enable_connector_api: false
+
+  framework: "torch"
+
+  # NOTE: The env name is injected by ``train_rllib_maddpg.py`` so it **must**
+  # match the string defined there. The entry here is only a placeholder.
+  env: "GreenDCC_RLlib_MA_Env"
+  env_config:
+    sim_config_path: "configs/env/sim_config.yaml"
+    dc_config_path: "configs/env/datacenters.yaml"
+    reward_config_path: "configs/env/reward_config.yaml"
+
+  # --- Resource / rollout worker params ---
+  num_workers: 8
+  num_cpus_per_worker: 0.5
+  rollout_fragment_length: 100
+  train_batch_size: 400
+  gamma: 0.99
+  lr: 5.0e-4
+
+  # --- Multi-agent section (single policy) ---
+  multiagent:
+    policies:
+      agent_0: null
+    policy_mapping_fn: null  # Will default to returning "agent_0"
+
+  # Add any MADDPG-specific hyper-parameters here as needed
+  # e.g. use_local_critic: true
+
+run_config:
+  name: "GreenDCC_MADDPG_SingleAgent"
+  stop:
+    timesteps_total: 1000000
+  checkpoint_config:
+    num_to_keep: 5
+    checkpoint_frequency: 50
+    checkpoint_at_end: true
+    checkpoint_score_attribute: "episode_reward_mean"
+    checkpoint_score_order: "max"
+  # verbose: 1

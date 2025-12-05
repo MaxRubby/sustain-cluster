@@ -1,0 +1,39 @@
+# configs/rllib/mappo_config.yaml
+
+algorithm:
+  _enable_rl_module_api: false
+  _enable_connector_api: false
+  framework: "torch"
+
+  # NOTE: env will be overridden by train_rllib_mappo.py
+  env: "GreenDCC_RLlib_MA_Env"
+  env_config:
+    sim_config_path: "configs/env/sim_config.yaml"
+    dc_config_path: "configs/env/datacenters.yaml"
+    reward_config_path: "configs/env/reward_config.yaml"
+
+  # --- Resource / rollout worker params ---
+  num_workers: 8
+  num_cpus_per_worker: 0.5
+  rollout_fragment_length: auto
+  train_batch_size: 400
+  gamma: 0.99
+  lr: 5.0e-4
+
+  # --- Placeholder multiagent section (actual values injected by script) ---
+  multiagent:
+    policies:
+      dc_1: null
+    policy_mapping_fn: null
+
+run_config:
+  name: "GreenDCC_MAPPO"
+  stop:
+    timesteps_total: 1000000
+  checkpoint_config:
+    num_to_keep: 5
+    checkpoint_frequency: 50
+    checkpoint_at_end: true
+    checkpoint_score_attribute: "evaluation/episode_reward_mean"
+    checkpoint_score_order: "max"
+  # verbose: 1

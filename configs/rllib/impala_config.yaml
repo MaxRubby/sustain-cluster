@@ -22,9 +22,9 @@ algorithm:
     # Ensure sim_config.yaml has single_action_mode: true
 
   # Rollout Worker Configuration (IMPALA uses 'num_workers' which implies EnvRunners)
-  num_workers: 16 # Number of rollout workers (actors)
-  num_cpus_per_env_runner: 1 # CPUs for each rollout worker
-  rollout_fragment_length: 128 # IMPALA's default, steps per worker per sample batch to learner
+  num_workers: 14 # Number of rollout workers (actors)
+  num_cpus_per_worker: 0.5 # CPUs for each rollout worker
+  rollout_fragment_length: 64 # IMPALA's default, steps per worker per sample batch to learner
 
   # IMPALA Specific Training Hyperparameters
   lr: 0.0005             # IMPALA can sometimes use slightly higher LRs than APPO
@@ -36,9 +36,9 @@ algorithm:
   vtrace_clip_rho_threshold: 1.0
   vtrace_clip_pg_rho_threshold: 1.0
   # num_sgd_iter: 1      # IMPALA learners process data as it comes; typically 1 pass
-  train_batch_size: 1024  # Batch size for SGD updates on the learner(s)
+  train_batch_size: 512  # Batch size for SGD updates on the learner(s)
                          # Total data throughput depends on num_workers, rollout_fragment_length, and learner speed
-  num_data_loader_buffers: 1 # Default for IMPALA
+  num_multi_gpu_tower_stacks: 1 # Default for IMPALA
   min_time_s_per_iteration: 10 # Can help stabilize reporting if iterations are very fast
   
   # Learner configuration (IMPALA can have multiple learners)

@@ -57,7 +57,7 @@ algorithm:
   evaluation_interval: 25
   evaluation_duration: 5
   evaluation_duration_unit: "episodes"
-  evaluation_num_env_runners: 1 # Can use evaluation_num_workers in older versions
+  # evaluation_num_env_runners: 1 # Can use evaluation_num_workers in older versions
   evaluation_config:
     explore: false
     env_config:

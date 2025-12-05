@@ -4,7 +4,7 @@ import datetime
 
 import pandas as pd
 from tqdm import tqdm
-from ray.rllib.algorithms.algorithm import Algorithm
+from ray.rllib.agents.algorithm import Algorithm
 from ray.rllib.core.rl_module.rl_module import RLModule
 from ray.rllib.policy.policy import Policy
 from ray.rllib.core.columns import Columns
